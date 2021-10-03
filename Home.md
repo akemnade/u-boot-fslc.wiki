@@ -1,0 +1,46 @@
+# u-boot for Kobo/Tolino readers
+
+## build
+
+git checkout kobo-2020-10
+
+### configure
+for Kobo Clara HD:
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sllclarahd_defconfig 
+
+for Tolino Shine 3:
+make ARCH=arm CROSS_COMPLIE=arm-linux-gnueabihf- mx6sltolinoshine3_defconfig
+
+### compile
+make ARCH=arm CROSS_COMPLIE=arm-linux-gnueabihf-
+
+result is u-boot-dtb.imx
+
+## test
+There is a possibilty to test-boot u-boot in ram without touching flash by entering a special download mode. That is especially important for devices with an eMMC and not an internal µSD. Three possibilities
+* insert a µSD card without u-boot (empty or just u-boot overwritten).
+* use the u-boot command download_mode in the uboot 2009.08 vendor fork (shipped with Tolino readers)
+* if that command is not known: emulate the same by executing mw 20d8040 30 ; mw 20d8044 10000000 ; reset 
+
+If you are successful, you see something like this:
+
+ [1547526.098123] usb 1-6.1: Product: SE Blank 6SLL
+ [1547526.098124] usb 1-6.1: Manufacturer:    NXP    SemiConductor Inc
+ [1547526.100249] hid-generic 0003:1FC9:0128.00A9: hiddev2,hidraw1: USB HID  v1.10 Device [   NXP    SemiConductor Inc  SE Blank 6SLL] on  usb-0000:00:14.0-6.1/input0
+
+There is a tool called uuu: you can do uuu u-boot-dtb.imx
+to download and start u-boot from RAM.
+
+## install
+
+On devices without µSD but with eMMC, you will probably brick your device if your u-boot does not correctly configure RAM and serial port.
+So test before you flash.
+on the device 
+dd if=u-boot-dtb.imx of=/dev/mmcblk0 seek=2 bs=512
+
+## Hints for using that new u-boot
+
+Per default, fastboot is started, so you can transfer kernels. If you want to check button state in u-boot scripts, you can do e.g.
+if button Cover; then do_something ; fi
+
+There is a command called kobohiddenread to read out hidden partitions. That is the way to prepare to boot the Kobo vendor kernels which require several blobs in RAM.
