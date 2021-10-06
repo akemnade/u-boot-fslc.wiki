@@ -53,8 +53,11 @@ If you are successful, you see something like this:
  [1547526.098124] usb 1-6.1: Manufacturer:    NXP    SemiConductor Inc
  [1547526.100249] hid-generic 0003:1FC9:0128.00A9: hiddev2,hidraw1: USB HID  v1.10 Device [   NXP    SemiConductor Inc  SE Blank 6SLL] on  usb-0000:00:14.0-6.1/input0
 
-There is a tool called uuu: you can do uuu u-boot-dtb.imx
-to download and start u-boot from RAM.
+There is a tool called uuu (from https://github.com/NXPmicro/mfgtools): you can do 
+<pre>
+uuu u-boot-dtb.imx
+</pre>
+to download and start u-boot from RAM without touching flash.
 
 ## install
 
