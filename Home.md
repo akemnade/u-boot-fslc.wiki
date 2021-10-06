@@ -4,12 +4,28 @@
 
 git checkout kobo-2020-10
 
-### configure
+### compile
+Thanks to identical DCD/RAM setups needed, multiple boards can be selected by just selecting the devicetree.
+
 for Kobo Clara HD:
 make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sllclarahd_defconfig 
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
+
+for Kobo Libra H2O:
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sllclarahd_defconfig 
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- DEVICE_TREE=imx6sll-kobo-librah2o
 
 for Tolino Shine 3:
-make ARCH=arm CROSS_COMPLIE=arm-linux-gnueabihf- mx6sltolinoshine3_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sltolinoshine3_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf-
+
+for Tolino Shine 2HD:
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sltolinoshine3_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- DEVICE_TREE=imx6sl-tolino-shine2hd
+
+for Tolino Vision 5:
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- mx6sltolinoshine3_defconfig
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- DEVICE_TREE=imx6sl-tolino-vision5
 
 ### compile
 make ARCH=arm CROSS_COMPLIE=arm-linux-gnueabihf-
