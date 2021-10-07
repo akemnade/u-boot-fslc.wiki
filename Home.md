@@ -73,7 +73,7 @@ if button Cover; then do_something ; fi
 
 There is a command called kobohiddenread to read out hidden partitions. That is the way to prepare to boot the Kobo vendor kernels which require several blobs in RAM.
 
-### booting the original system
+### booting the original system (works for Kobo Clara HD, Android-based systems require more investigation)
 <pre>
 kobohiddenread 0 9bfffe00 400 hwcfg_sz
 kobohiddenread 0 9bd70000 3800 waveform_sz
