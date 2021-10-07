@@ -72,3 +72,14 @@ Per default, fastboot is started, so you can transfer kernels. If you want to ch
 if button Cover; then do_something ; fi
 
 There is a command called kobohiddenread to read out hidden partitions. That is the way to prepare to boot the Kobo vendor kernels which require several blobs in RAM.
+
+### booting the original system
+<pre>
+kobohiddenread 0 9bfffe00 400 hwcfg_sz
+kobohiddenread 0 9bd70000 3800 waveform_sz
+kobohiddenread 0 9bd6da00 406 ntxfw_sz
+kobohiddenread 0 ${fdt_addr} 506
+mmc read ${loadaddr} 800 2400
+setenv bootargs console=${console},${baudrate} rootwait rw no_console_suspend hwcfg_p=0x9bfffe00 hwcfg_sz=${hwcfg_sz} waveform_p=0x9bd70000 waveform_sz=${waveform_sz} ntxfw_p=0x9bd6da00 ntxfw_sz=${ntxfw_sz} mem=445M boot_port=1 rootfstype=ext4 root=/dev/mmcblk0p1 quiet
+bootz ${loadaddr} - ${fdt_addr}
+</pre>
